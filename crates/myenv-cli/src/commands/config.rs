@@ -16,7 +16,7 @@ pub fn pull(path: &PathBuf, tools: Vec<String>, dry_run: bool) -> ExitCode {
             Ok(m) => m.tool_configs.keys().cloned().collect(),
             Err(_) => {
                 eprintln!("error: no tools specified and no existing manifest");
-                eprintln!("hint: specify tools to pull, e.g., 'myenv config pull siphon dew'");
+                eprintln!("hint: specify tools to pull, e.g., 'myenv config pull reincarnate dew'");
                 return ExitCode::FAILURE;
             }
         }
@@ -53,7 +53,7 @@ pub fn pull(path: &PathBuf, tools: Vec<String>, dry_run: bool) -> ExitCode {
     };
 
     if dry_run {
-        println!("\n--- nursery.toml (dry run) ---");
+        println!("\n--- myenv.toml (dry run) ---");
         println!("{merged}");
         return ExitCode::SUCCESS;
     }

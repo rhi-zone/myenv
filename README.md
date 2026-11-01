@@ -9,9 +9,9 @@ Part of the [rhi](https://rhi.zone) ecosystem.
 myenv generates per-tool config files from a central `myenv.toml` manifest. Tools never read `myenv.toml` directly - they only read their generated native configs.
 
 ```
-myenv.toml  →  myenv generate  →  .siphon/config.toml
+myenv.toml  →  myenv generate  →  .reincarnate/config.toml
                                →  .dew/config.toml
-                               →  .spore/config.toml
+                               →  .moonlet/config.toml
 ```
 
 ## The Manifest
@@ -25,7 +25,7 @@ version = "0.1.0"
 [variables]
 assets = "./assets"
 
-[siphon]
+[reincarnate]
 source = "./dump/game.exe"
 strategy = "gms2"
 output = "{{assets}}/raw"
@@ -35,9 +35,9 @@ pipeline = "src/pipelines/assets.dew"
 input = "{{assets}}/raw"
 output = "{{assets}}/processed"
 
-[spore]
+[moonlet]
 entry = "scripts/main.lua"
-integrations = ["llm", "moss"]
+integrations = ["llm", "normalize"]
 ```
 
 ## Seeds

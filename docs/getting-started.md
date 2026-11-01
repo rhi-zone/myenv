@@ -3,7 +3,7 @@
 ## Installation
 
 ```bash
-cargo install rhizome-myenv-cli
+cargo install myenv-cli
 ```
 
 ## Create a Project
@@ -26,7 +26,7 @@ Open `myenv.toml` to see how tools are configured:
 name = "my-project"
 version = "0.1.0"
 
-[lotus]
+[habitat]
 target = "web-wasm"
 port = 8080
 ```

@@ -13,20 +13,20 @@ myenv new my-remake --seed archaeology
 ```
 
 Includes:
-- Siphon configuration for asset extraction
+- Reincarnate configuration for asset extraction
 - Sap pipeline for asset processing
-- Lotus runtime for playback
+- Habitat runtime for playback
 
 ### seed-creation
 
-For new Lotus projects from scratch.
+For new Habitat projects from scratch.
 
 ```bash
 myenv new my-game --seed creation
 ```
 
 Includes:
-- Lotus runtime configuration
+- Habitat runtime configuration
 - Basic project structure
 - Development workflow
 
@@ -45,4 +45,4 @@ Includes:
 
 ## Custom Seeds
 
-Create your own seeds by placing a `rhizome.toml` template in `~/.config/myenv/seeds/`.
+Create your own seeds as directories in `~/.config/myenv/seeds/<name>/`, each with a `seed.toml` manifest.

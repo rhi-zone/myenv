@@ -5,12 +5,12 @@ myenv is the orchestration layer for the rhi ecosystem.
 ## The Problem
 
 The rhi ecosystem contains many tools:
-- **Siphon** - Legacy software lifting
+- **Reincarnate** - Legacy software lifting
 - **Dew** - Minimal expression language
-- **Lotus** - Persistent world runtime
-- **Resin** - Procedural media generation
-- **Moss** - Code intelligence
-- **Canopy** - Universal UI
+- **Habitat** - Persistent world runtime
+- **Unshape** - Procedural media generation
+- **Normalize** - Code intelligence
+- **Dusklight** - Universal UI
 
 Each tool is useful on its own, but combining them requires understanding their interfaces and dependencies. This cognitive load increases with each new tool.
 
@@ -23,12 +23,12 @@ Instead of memorizing arguments for multiple tools, you write one `myenv.toml` m
 name = "my-project"
 version = "0.1.0"
 
-[siphon]
+[reincarnate]
 source = "./dump/game.exe"
 strategy = "gms2"
 assets = "./assets/raw"
 
-[lotus]
+[habitat]
 target = "web-wasm"
 port = 8080
 ```
@@ -39,8 +39,8 @@ myenv reads this manifest and coordinates the tools. You don't need to remember 
 
 To reduce the "where do I start?" friction, myenv provides **Seeds**—pre-configured starter templates:
 
-- **seed-archaeology** - For lifting legacy games (siphon → lotus)
-- **seed-creation** - For new Lotus projects from scratch
+- **seed-archaeology** - For lifting legacy games (reincarnate → habitat)
+- **seed-creation** - For new Habitat projects from scratch
 - **seed-lab** - Full ecosystem sandbox with all tools configured
 
 ## Next Steps

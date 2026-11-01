@@ -25,18 +25,18 @@
 - [x] Basic manifest parsing with `[variables]` section
 - [x] Seed scaffolding with templates
 - [x] Variable resolution (CLI, config, defaults, inferred)
-- [x] User-local seeds (~/.config/nursery/seeds/)
+- [x] User-local seeds (~/.config/myenv/seeds/)
 - [x] Tool schema convention (`config_path`, `format`, `schema`)
 - [x] Config generation (`myenv generate`)
 - [x] Design documentation
 
 ## Complexity Hotspots (threshold >21)
-- [ ] `crates/rhizome-nursery-cli/src/main.rs:cmd_generate` (25)
-- [ ] `crates/rhizome-nursery-cli/src/main.rs:cmd_tools_install` (24)
+- [ ] `crates/myenv-cli/src/main.rs:cmd_generate` (25)
+- [ ] `crates/myenv-cli/src/main.rs:cmd_tools_install` (24)
 
 ## Maybe
 
 - [ ] Transformation hooks
   - VFS-based or hook-based arbitrary editing
   - before_push / after_push / before_pull / after_pull
-  - Could use spore for Lua scripting
+  - Could use moonlet for Lua scripting

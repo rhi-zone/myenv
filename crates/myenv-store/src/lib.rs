@@ -1,7 +1,7 @@
 //! Content-addressed package store.
 //!
-//! Stores packages at `~/.nursery/store/<hash>/` and activates binaries
-//! via symlinks to `~/.nursery/bin/`.
+//! Stores packages at `~/.myenv/store/<hash>/` and activates binaries
+//! via symlinks to `~/.myenv/bin/`.
 
 use sha2::{Digest, Sha256};
 use std::collections::HashSet;
@@ -9,12 +9,12 @@ use std::fs::{self, File};
 use std::io::{self, BufReader, Read};
 use std::path::{Path, PathBuf};
 
-/// The nursery store for content-addressed packages.
+/// The myenv store for content-addressed packages.
 #[derive(Debug)]
 pub struct Store {
-    /// Store directory (~/.local/share/nursery/store)
+    /// Store directory (~/.local/share/myenv/store)
     store_dir: PathBuf,
-    /// Bin directory (~/.local/share/nursery/bin)
+    /// Bin directory (~/.local/share/myenv/bin)
     bin_dir: PathBuf,
 }
 
@@ -50,15 +50,15 @@ pub enum StoreError {
 
 impl Store {
     /// Create a store with default XDG paths.
-    /// - Store: ~/.local/share/nursery/store (XDG_DATA_HOME)
-    /// - Bin: ~/.local/share/nursery/bin
+    /// - Store: ~/.local/share/myenv/store (XDG_DATA_HOME)
+    /// - Bin: ~/.local/share/myenv/bin
     pub fn new() -> Result<Self, StoreError> {
         let data_dir = dirs::data_dir()
-            .map(|d| d.join("nursery"))
+            .map(|d| d.join("myenv"))
             .unwrap_or_else(|| {
                 dirs::home_dir()
-                    .map(|h| h.join(".local/share/nursery"))
-                    .unwrap_or_else(|| PathBuf::from(".nursery"))
+                    .map(|h| h.join(".local/share/myenv"))
+                    .unwrap_or_else(|| PathBuf::from(".myenv"))
             });
 
         let store_dir = data_dir.join("store");

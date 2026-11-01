@@ -51,10 +51,10 @@ impl VariableResolver {
         self
     }
 
-    /// Load global config from ~/.config/nursery/config.toml.
+    /// Load global config from ~/.config/myenv/config.toml.
     pub fn with_global_config(mut self) -> Self {
         if let Some(config_dir) = dirs::config_dir() {
-            let config_path = config_dir.join("nursery").join("config.toml");
+            let config_path = config_dir.join("myenv").join("config.toml");
             if let Ok(config) = load_config(&config_path) {
                 self.config = config.variables;
             }

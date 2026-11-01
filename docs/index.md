@@ -14,7 +14,7 @@ hero:
       link: /manifest
 
 features:
-  - title: rhizome.toml
+  - title: myenv.toml
     details: One manifest file defines how all rhi tools compose for your project.
   - title: Seeds
     details: Starter templates for archaeology, creation, and experimentation workflows.

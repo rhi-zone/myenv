@@ -1,4 +1,4 @@
-//! Manifest parsing for `nursery.toml`.
+//! Manifest parsing for `myenv.toml`.
 
 use crate::config::ToolSource;
 use serde::Deserialize;
@@ -22,7 +22,7 @@ pub struct Manifest {
     pub tool_source: Option<ToolSource>,
     /// Ecosystems to include in lockfile (optional).
     pub ecosystems: Option<Vec<String>>,
-    /// Tool configurations (e.g., `[siphon]`, `[dew]`).
+    /// Tool configurations (e.g., `[reincarnate]`, `[dew]`).
     pub tool_configs: BTreeMap<String, toml::Value>,
 }
 
@@ -274,7 +274,7 @@ mod tests {
             name = "test"
             version = "0.1.0"
 
-            [siphon]
+            [reincarnate]
             source = "./game.exe"
             strategy = "gms2"
 
@@ -284,7 +284,7 @@ mod tests {
 
         let manifest = Manifest::parse(toml).unwrap();
         assert_eq!(manifest.tool_configs.len(), 2);
-        assert!(manifest.tool_configs.contains_key("siphon"));
+        assert!(manifest.tool_configs.contains_key("reincarnate"));
         assert!(manifest.tool_configs.contains_key("dew"));
     }
 
@@ -339,7 +339,7 @@ mod tests {
     #[test]
     fn missing_project_section() {
         let toml = r#"
-            [siphon]
+            [reincarnate]
             source = "./game.exe"
         "#;
 

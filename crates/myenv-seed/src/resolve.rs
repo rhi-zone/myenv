@@ -19,7 +19,7 @@ pub enum SeedSource {
 /// Resolves seeds from multiple locations.
 #[derive(Debug)]
 pub struct SeedResolver {
-    /// User seeds directory (~/.config/nursery/seeds).
+    /// User seeds directory (~/.config/myenv/seeds).
     user_dir: Option<PathBuf>,
 }
 
@@ -46,7 +46,7 @@ enum VariableDef {
 impl SeedResolver {
     /// Create a resolver with the default user seeds directory.
     pub fn new() -> Self {
-        let user_dir = dirs::config_dir().map(|d| d.join("nursery").join("seeds"));
+        let user_dir = dirs::config_dir().map(|d| d.join("myenv").join("seeds"));
         Self { user_dir }
     }
 

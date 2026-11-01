@@ -17,7 +17,7 @@ pub struct Lockfile {
 pub struct LockedTool {
     /// Canonical source (e.g., "github:BurntSushi/ripgrep").
     pub source: String,
-    /// Original version constraint from nursery.toml.
+    /// Original version constraint from myenv.toml.
     pub constraint: String,
     /// Resolved packages per ecosystem.
     #[serde(flatten)]

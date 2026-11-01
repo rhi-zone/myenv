@@ -14,10 +14,10 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
-    /// Generate per-tool config files from nursery.toml
+    /// Generate per-tool config files from myenv.toml
     Generate {
         /// Path to the manifest file
-        #[arg(short, long, default_value = "nursery.toml")]
+        #[arg(short, long, default_value = "myenv.toml")]
         manifest: PathBuf,
 
         /// Only validate, don't write files
@@ -33,7 +33,7 @@ enum Command {
         watch: bool,
     },
 
-    /// Sync configs between nursery.toml and tool config files
+    /// Sync configs between myenv.toml and tool config files
     Config {
         #[command(subcommand)]
         action: ConfigAction,
@@ -76,7 +76,7 @@ enum ToolsAction {
     /// Check if required tools are installed
     Check {
         /// Path to the manifest file
-        #[arg(short, long, default_value = "nursery.toml")]
+        #[arg(short, long, default_value = "myenv.toml")]
         manifest: PathBuf,
 
         /// Include dev tools
@@ -91,7 +91,7 @@ enum ToolsAction {
     /// Install missing tools
     Install {
         /// Path to the manifest file
-        #[arg(short, long, default_value = "nursery.toml")]
+        #[arg(short, long, default_value = "myenv.toml")]
         manifest: PathBuf,
 
         /// Only show what would be installed
@@ -119,24 +119,24 @@ enum ToolsAction {
     /// Resolve all tool dependencies and write lockfile
     Lock {
         /// Path to the manifest file
-        #[arg(short, long, default_value = "nursery.toml")]
+        #[arg(short, long, default_value = "myenv.toml")]
         manifest: PathBuf,
     },
 }
 
 #[derive(Subcommand)]
 enum ConfigAction {
-    /// Push nursery.toml to tool config files (alias for generate)
+    /// Push myenv.toml to tool config files (alias for generate)
     Push {
         /// Path to the manifest file
-        #[arg(short, long, default_value = "nursery.toml")]
+        #[arg(short, long, default_value = "myenv.toml")]
         manifest: PathBuf,
     },
 
-    /// Pull tool config files into nursery.toml
+    /// Pull tool config files into myenv.toml
     Pull {
         /// Path to the manifest file
-        #[arg(short, long, default_value = "nursery.toml")]
+        #[arg(short, long, default_value = "myenv.toml")]
         manifest: PathBuf,
 
         /// Tools to pull (if not specified, pulls all from manifest)

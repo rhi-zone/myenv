@@ -19,20 +19,20 @@ myenv is a **configuration manager** for the rhi ecosystem. It generates per-too
          │
          ▼
 ┌─────────────────┐
-│     myenv     │  ← Validates & generates
+│      myenv      │  ← Validates & generates
 │    generate     │
 └────────┬────────┘
          │
          ▼
 ┌─────────────────────────────────────┐
-│  .siphon/config.toml                │
+│  .reincarnate/config.toml           │
 │  .dew/config.toml                   │  ← Per-tool native configs
-│  .spore/config.toml                 │
+│  .moonlet/config.toml               │
 └─────────────────────────────────────┘
          │
          ▼
 ┌─────────────────┐
-│      spore      │  ← Runs tools (separate project)
+│     moonlet     │  ← Runs tools (separate project)
 └─────────────────┘
 ```
 
@@ -46,7 +46,7 @@ version = "0.1.0"
 [variables]
 assets_dir = "./assets"
 
-[siphon]
+[reincarnate]
 source = "./dump/game.exe"
 strategy = "gms2"
 assets = "{{assets_dir}}/raw"
@@ -56,9 +56,9 @@ pipeline = "src/pipelines/main.dew"
 input = "{{assets_dir}}/raw"
 output = "{{assets_dir}}/processed"
 
-[spore]
+[moonlet]
 entry = "scripts/main.lua"
-integrations = ["llm", "moss"]
+integrations = ["llm", "normalize"]
 ```
 
 ## Tool Schema Convention
@@ -67,7 +67,7 @@ Tools expose their config schema via `<tool> --schema`:
 
 ```json
 {
-  "config_path": ".siphon/config.toml",
+  "config_path": ".reincarnate/config.toml",
   "format": "toml",
   "schema": {
     "type": "object",
@@ -138,19 +138,19 @@ Variables are resolved with precedence (highest first):
 
 Simple `{{variable}}` substitution by default.
 
-Future: Lua scripting for complex logic (via spore runtime).
+Future: Lua scripting for complex logic (via moonlet runtime).
 
 ## Non-Goals
 
 myenv does **not**:
 
-- Run tools — That's spore's job
-- Manage tool execution order — That's spore's job
+- Run tools — That's moonlet's job
+- Manage tool execution order — That's moonlet's job
 - Install or version tools — Use your package manager
 - Replace tool CLIs — Tools work standalone, myenv is optional
 
 ## Crate Structure
 
-- `rhizome-myenv-core` — Manifest parsing, validation, generation
-- `rhizome-myenv-cli` — CLI binary (`myenv`)
-- `rhizome-myenv-seed` — Template scaffolding
+- `myenv-core` — Manifest parsing, validation, generation
+- `myenv-cli` — CLI binary (`myenv`)
+- `myenv-seed` — Template scaffolding

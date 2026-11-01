@@ -28,10 +28,10 @@ debug = true
 Use variables with `{{variable_name}}` syntax:
 
 ```toml
-[siphon]
+[reincarnate]
 output = "{{assets}}/raw"
 
-[lotus]
+[habitat]
 output = "{{build_dir}}/web"
 ```
 
@@ -40,7 +40,7 @@ output = "{{build_dir}}/web"
 Each tool gets its own section. myenv validates these against the tool's schema and writes them to the tool's config file.
 
 ```toml
-[siphon]
+[reincarnate]
 source = "./dump/game.exe"
 strategy = "gms2"
 assets = "{{assets}}/raw"
@@ -50,16 +50,16 @@ pipeline = "src/pipelines/assets.dew"
 input = "{{assets}}/raw"
 output = "{{assets}}/processed"
 
-[lotus]
+[habitat]
 target = "web-wasm"
 assets = "{{assets}}/processed"
 port = 8080
 ```
 
 Running `myenv generate` creates:
-- `.siphon/config.toml`
+- `.reincarnate/config.toml`
 - `.dew/config.toml`
-- `.lotus/config.toml`
+- `.habitat/config.toml`
 
 The exact paths and formats are determined by each tool's `--schema` response.
 
@@ -69,7 +69,7 @@ Tools tell myenv where their config lives via `<tool> --schema`:
 
 ```json
 {
-  "config_path": ".siphon/config.toml",
+  "config_path": ".reincarnate/config.toml",
   "format": "toml",
   "schema": { ... }
 }
@@ -88,7 +88,7 @@ version = "0.1.0"
 assets = "./assets"
 source_exe = "./dump/original.exe"
 
-[siphon]
+[reincarnate]
 source = "{{source_exe}}"
 strategy = "gms2"
 assets = "{{assets}}/raw"
@@ -98,11 +98,11 @@ pipeline = "src/pipelines/main.dew"
 input = "{{assets}}/raw"
 output = "{{assets}}/processed"
 
-[resin]
+[unshape]
 output = "{{assets}}/generated"
 seed = 12345
 
-[lotus]
+[habitat]
 target = "web-wasm"
 assets = "{{assets}}/processed"
 port = 8080

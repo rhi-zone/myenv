@@ -1,7 +1,7 @@
-//! Nursery core: manifest parsing, validation, and config generation.
+//! myenv core: manifest parsing, validation, and config generation.
 //!
-//! Nursery is a configuration manager. It generates per-tool config files
-//! from a central `nursery.toml` manifest.
+//! myenv is a configuration manager. It generates per-tool config files
+//! from a central `myenv.toml` manifest.
 
 mod config;
 mod ecosystem;

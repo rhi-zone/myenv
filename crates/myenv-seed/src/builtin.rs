@@ -38,12 +38,12 @@ fn default_variables() -> HashMap<String, Option<String>> {
 
 static CREATION_FILES: &[(&str, &str)] = &[
     (
-        "nursery.toml",
+        "myenv.toml",
         r#"[project]
 name = "{{name}}"
 version = "{{version}}"
 
-[lotus]
+[habitat]
 target = "web-wasm"
 port = 8080
 "#,
@@ -53,12 +53,12 @@ port = 8080
 
 static ARCHAEOLOGY_FILES: &[(&str, &str)] = &[
     (
-        "nursery.toml",
+        "myenv.toml",
         r#"[project]
 name = "{{name}}"
 version = "{{version}}"
 
-[siphon]
+[reincarnate]
 source = "./dump/game.exe"
 strategy = "gms2"
 assets = "./assets/raw"
@@ -66,7 +66,7 @@ assets = "./assets/raw"
 [dew]
 pipeline = "src/pipelines/assets.dew"
 
-[lotus]
+[habitat]
 target = "web-wasm"
 port = 8080
 "#,
@@ -79,12 +79,12 @@ port = 8080
 
 static LAB_FILES: &[(&str, &str)] = &[
     (
-        "nursery.toml",
+        "myenv.toml",
         r#"[project]
 name = "{{name}}"
 version = "{{version}}"
 
-[siphon]
+[reincarnate]
 source = "./dump/game.exe"
 strategy = "gms2"
 assets = "./assets/raw"
@@ -92,10 +92,10 @@ assets = "./assets/raw"
 [dew]
 pipeline = "src/pipelines/assets.dew"
 
-[resin]
+[unshape]
 assets = "./assets/generated"
 
-[lotus]
+[habitat]
 target = "web-wasm"
 port = 8080
 "#,

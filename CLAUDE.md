@@ -15,8 +15,8 @@ myenv is a **configuration manager** for the rhi ecosystem. It generates per-too
 
 ### What myenv Does NOT Do
 
-- **Run tools** — That's spore's job
-- **Manage tool execution order** — That's spore's job
+- **Run tools** — That's moonlet's job
+- **Manage tool execution order** — That's moonlet's job
 - **Install tools** — Use your package manager
 
 ### Key Concepts
@@ -31,8 +31,8 @@ myenv is a **configuration manager** for the rhi ecosystem. It generates per-too
 `myenv.toml` is the **source of truth** but is **invisible at runtime**. Tools never read it directly - they only read their generated native configs.
 
 ```
-myenv.toml  →  myenv generate  →  .spore/config.toml
-                               →  .siphon/config.toml
+myenv.toml  →  myenv generate  →  .moonlet/config.toml
+                               →  .reincarnate/config.toml
                                →  .dew/config.toml
 ```
 
@@ -49,7 +49,7 @@ version = "0.1.0"
 [variables]
 assets = "./assets"
 
-[siphon]
+[reincarnate]
 source = "./dump/game.exe"
 output = "{{assets}}/raw"
 
@@ -60,7 +60,7 @@ output = "{{assets}}/processed"
 ```
 
 Running `myenv generate` creates:
-- `.siphon/config.toml`
+- `.reincarnate/config.toml`
 - `.dew/config.toml`
 
 Tools read their native configs. No special runtime behavior.
@@ -71,7 +71,7 @@ Tools expose config metadata via `--schema`:
 
 ```json
 {
-  "config_path": ".siphon/config.toml",
+  "config_path": ".reincarnate/config.toml",
   "format": "toml",
   "schema": { ... JSON Schema ... }
 }
@@ -79,7 +79,7 @@ Tools expose config metadata via `--schema`:
 
 ## Design Principles
 
-**Config generation, not orchestration.** myenv generates configs, spore runs tools.
+**Config generation, not orchestration.** myenv generates configs, moonlet runs tools.
 
 **Tools stay dumb.** No special myenv conventions at runtime. Tools just read their config files.
 
@@ -129,7 +129,7 @@ Types: `feat`, `fix`, `refactor`, `docs`, `chore`, `test`. Scope is optional but
 - No path dependencies in `Cargo.toml` — they couple repos and break independent publishing.
 - No interactive git (`git add -p`, `git add -i`, `git rebase -i`) — these block on stdin and hang.
 - No assuming a tool is missing without checking `nix develop`.
-- No tool execution in myenv — that's spore.
+- No tool execution in myenv — that's moonlet.
 - No requiring tools at myenv runtime — only `--schema` is needed.
 
 ## Crate Structure
